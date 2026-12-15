@@ -42,18 +42,21 @@ Scan and docs accept .lua, .luau, .rbxlx and .rbxmx. Export binary places or mod
 
 These are text heuristics. They can miss multiline constructs or confuse scopes and strings. They do not measure runtime or establish that code is safe to delete. PlaceDiff matches scripts by hierarchy, class and sibling order among identical names. Moves can appear as deletion plus addition. Duplicate names can make comparisons ambiguous.
 
-## Studio plugin • experimental
+## Studio panel (experimental)
 
-The optional [plugin](plugin/RoDevKit.luau) runs P01 and P02 only. It uses simpler line matching, so quoted text and block comments can trigger warnings. No Studio runtime test has been performed yet.
+Copy [the plugin](plugin/RoDevKit.luau) into the local Studio plugins folder as RoDevKit.lua and restart Studio. Open Plugins → RoDevKit. The panel uses Portuguese labels.
 
-1. In a blank Studio project, paste the plugin source into a Script, select it and choose **Plugins → Save as Local Plugin**. Remove the temporary Script after saving.
-2. Paste the review example into a ModuleScript. Select it and click **Scan selection** in the RoDevKit toolbar. Check Output for P01 and P02 and a count of two findings.
-3. Replace wait with task.wait and scan again. Expect only P02. Selecting a parent scans its descendants too.
+- Projeto scans accessible project scripts. Seleção scans selected objects and descendants.
+- Demo shows three synthetic results. Expect two warnings under Avisos and one suggestion under Dicas.
+- Click a real result to navigate to the source line. Rescan after edits.
+
+The panel checks simple if/elseif assignments, legacy wait calls and descendant traversals. Its text rules can miss multiline expressions. D01, diffs and docs remain CLI features.
 
 ## Roadmap
 
 - [x] Offline CLI, XML comparison and Markdown index
-- [ ] Verify plugin in Studio and align its rules with the CLI
+- [x] Studio panel with filters and demo data
+- [ ] Verify docking and navigation in an installed Studio session
 - [ ] Add scope-aware Luau analysis and move detection
 
 Independent community project. No affiliation with Roblox.

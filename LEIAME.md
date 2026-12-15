@@ -14,8 +14,13 @@ Para revisar seu projeto, substitua examples pelo caminho da pasta entre aspas. 
 
 O código de saída 1 indica avisos ou diferenças. O código 2 indica erro de entrada. Os avisos são sugestões de revisão. O programa não mede o tempo de execução e pode confundir escopos. Confira cada ocorrência antes de apagar código.
 
-## Plugin experimental
+## Painel do Studio (experimental)
 
-Em um projeto vazio, copie o conteúdo de [RoDevKit.luau](plugin/RoDevKit.luau) para um Script, selecione-o e use **Plugins → Save as Local Plugin**. Remova o Script temporário depois de salvar. Cole o exemplo Review.luau em um ModuleScript, selecione-o e clique em **Scan selection**. Confira a janela Output. São esperados os avisos P01 e P02. Troque wait por task.wait e repita. Deve sobrar apenas P02.
+Copie plugin/RoDevKit.luau como RoDevKit.lua para a pasta de plugins locais do Studio. Reinicie o Studio e abra Plugins → RoDevKit. Evite manter duas versões instaladas.
 
-O plugin ainda precisa de validação no Studio. Ele procura apenas os dois padrões de desempenho e pode sinalizar textos e comentários. As outras funções estão disponíveis pelo terminal.
+- **Projeto** revisa os scripts acessíveis no projeto aberto.
+- **Seleção** revisa os scripts selecionados e seus descendentes.
+- **Demo** mostra três resultados fictícios sem alterar o jogo.
+- **Todos**, **Avisos** e **Dicas** filtram os resultados. Clique em um resultado real para abrir a linha no editor. Execute novamente após editar o código.
+
+R01 indica uma possível atribuição em uma condição. P01 sugere revisar wait(). P02 sinaliza a busca de descendentes. As regras são aproximadas e não medem desempenho. D01, comparação e documentação continuam disponíveis no terminal.
