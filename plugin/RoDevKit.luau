@@ -72,7 +72,7 @@ local function mount(parent)
     root.Size = UDim2.fromScale(1,1)
     local function label(p,x,y,w,h,t,s,c) return box(p,"TextLabel",x,y,w,h,nil,t,s,c) end
     label(root,16,12,-32,30,"RoDevKit",23,mint)
-    label(root,16,43,-32,20,"REVISÃO DE SCRIPTS    /    LOCAL",11,muted)
+    local subtitle = label(root,16,43,-32,20,"REVISÃO DE SCRIPTS    /    LOCAL",11,muted)
     local function row(y, names)
         local list = {}
         for i,name in ipairs(names) do
@@ -92,6 +92,27 @@ local function mount(parent)
     scroll.ScrollBarImageColor3 = mint
     local results, filter, scope, busy = {},1,0,false
     local function render()
+        local narrow = root.AbsoluteSize.X < 280
+        subtitle.Text = narrow and "REVISÃO LOCAL" or "REVISÃO DE SCRIPTS    /    LOCAL"
+        status.TextWrapped = true
+        status.TextSize = narrow and 11 or 13
+        status.Position = UDim2.fromOffset(16,narrow and 160 or 114)
+        status.Size = UDim2.new(1,-32,0,narrow and 48 or 38)
+        for j,group in ipairs({actions,filters}) do
+            local top = j==1 and 76 or (narrow and 212 or 154)
+            for i,b in ipairs(group) do
+                if narrow then
+                    b.Position = UDim2.fromOffset(16,top+(i-1)*28)
+                    b.Size = UDim2.new(1,-32,0,25)
+                else
+                    b.Position = UDim2.new((i-1)/3,16-(i-1)*8,0,top)
+                    b.Size = UDim2.new(1/3,-16,0,34)
+                end
+            end
+        end
+        local offset = narrow and 302 or 202
+        scroll.Position = UDim2.fromOffset(16,offset)
+        scroll.Size = UDim2.new(1,-32,1,-offset-12)
         scroll:ClearAllChildren()
         scroll.CanvasPosition = Vector2.zero
         local counts = {#results,0,0}
@@ -99,11 +120,11 @@ local function mount(parent)
         for _,r in ipairs(results) do
             counts[r.level] += 1
             if filter ~= 1 and filter ~= r.level then continue end
-            local card = box(scroll,"TextButton",0,y,-8,106,panel,"",12)
+            local card = box(scroll,"TextButton",0,y,-8,narrow and 186 or 106,panel,"",12)
             card.AutoButtonColor = r.obj ~= nil
-            label(card,12,8,-24,18,r.id.."   /   LINHA "..r.n.."   ·   "..r.path,11,r.level==2 and amber or mint)
-            label(card,12,30,-24,22,r.title,15,ink)
-            local tip = label(card,12,54,-24,42,r.tip,13,muted)
+            label(card,12,8,-24,18,r.id.."  ·  L"..r.n.."  "..r.path,11,r.level==2 and amber or mint)
+            label(card,12,30,-24,narrow and 54 or 22,r.title,narrow and 13 or 15,ink).TextWrapped = true
+            local tip = label(card,12,narrow and 86 or 54,-24,narrow and 94 or 42,r.tip,13,muted)
             tip.TextWrapped = true
             if r.obj then
                 card.Activated:Connect(function()
@@ -115,11 +136,11 @@ local function mount(parent)
                     if not ok or not moved then status.Text = "Não foi possível ir à linha. Analise de novo." end
                 end)
             end
-            y += 116
+            y += narrow and 196 or 116
         end
         if y == 0 then
             local msg = scope == 0 and "Escolha Projeto ou Seleção para revisar scripts.\nUse Demo para explorar os filtros." or "Nenhum resultado neste filtro."
-            label(scroll,0,8,-8,94,msg,14,muted).TextWrapped = true
+            label(scroll,0,8,-8,narrow and 155 or 94,msg,narrow and 12 or 14,muted).TextWrapped = true
         end
         scroll.CanvasSize = UDim2.fromOffset(0,y)
         for i,b in ipairs(filters) do
@@ -171,6 +192,7 @@ local function mount(parent)
         filters[i].Activated:Connect(function() choose(i) end)
     end
     render()
+    root:GetPropertyChangedSignal("AbsoluteSize"):Connect(render)
     return scan,choose,scroll,status
 end
 
