@@ -12,6 +12,9 @@ EXT = {".lua", ".luau", ".rbxlx", ".rbxmx"}
 MASK = re.compile(r"""(?:--)?\[(=*)\[.*?\]\1\]|--[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|""" + r"\x60(?:\\.|[^\x60\\])*\x60", re.S)
 RULES = {
     "R01": (r"\b(?:if|elseif|while)\s+\w+\s*=[^=]", "Check assignment in condition. Use == for equality."),
+    "R02": (r"\bnot\s+[A-Za-z_][\w.]*\s*[=~]=", "Check precedence. Use not (a == b) to negate the comparison."),
+    "R03": (r"^\s*while\s+true\s+do\s+end\s*;?\s*$", "Empty infinite loop. Remove it or add an exit."),
+    "P03": (r"(?<![\w.:])(?:spawn|delay)\s*\(", "Review legacy scheduling. Consider task.spawn or task.delay."),
     "P01": (r"(?<![\w.:])wait\s*\(", "Review legacy wait(). Consider task.wait()."),
     "P02": (r":GetDescendants\s*\(", "Review traversal cost if called frequently."),
 }

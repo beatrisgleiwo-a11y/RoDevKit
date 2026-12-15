@@ -34,8 +34,18 @@ local function review(source, emit)
                 end
             end
         end
-        if line:match("^%s*if%s+[%w_]+%s*=[^=]") or line:match("^%s*elseif%s+[%w_]+%s*=[^=]") then
+        if line:match("^%s*while%s+[%w_]+%s*=[^=]") or line:match("^%s*if%s+[%w_]+%s*=[^=]") or line:match("^%s*elseif%s+[%w_]+%s*=[^=]") then
             emit(n, 2, "R01", "Possível erro na condição", "Confira se a comparação deve usar ==.")
+        end
+        local padded = " "..line
+        if padded:match("%f[%a_]not%s+[%a_][%w_%.]*%s*[=~]=") then
+            emit(n, 2, "R02", "Ordem do not", "Use not (a == b) para negar a comparação.")
+        end
+        if line:match("^%s*while%s+true%s+do%s+end%s*;?%s*$") then
+            emit(n, 2, "R03", "Loop vazio", "Remova o loop ou inclua uma saída.")
+        end
+        if padded:match("[^%w_%.:]spawn%s*%(") or padded:match("[^%w_%.:]delay%s*%(") then
+            emit(n, 3, "P03", "Agendamento antigo", "Avalie task.spawn ou task.delay.")
         end
         if (" "..line):match("[^%w_%.:]wait%s*%(") then
             emit(n, 2, "P01", "Espera antiga", "Avalie task.wait() e confira o intervalo.")
@@ -44,6 +54,12 @@ local function review(source, emit)
             emit(n, 3, "P02", "Custo de percorrer a árvore", "Em loops, evite buscas repetidas.")
         end
     end
+end
+
+local function navigate(obj, line)
+    if not editor:OpenScriptDocumentAsync(obj) then return false end
+    local doc = editor:FindScriptDocument(obj)
+    return doc and doc:RequestSetSelectionAsync(line,1)
 end
 
 local function mount(parent)
@@ -128,11 +144,7 @@ local function mount(parent)
             tip.TextWrapped = true
             if r.obj then
                 card.Activated:Connect(function()
-                    local ok, moved = pcall(function()
-                        if not editor:OpenScriptDocumentAsync(r.obj) then return false end
-                        local doc = editor:FindScriptDocument(r.obj)
-                        return doc and doc:RequestSetSelectionAsync(r.n,1)
-                    end)
+                    local ok, moved = pcall(navigate,r.obj,r.n)
                     if not ok or not moved then status.Text = "Não foi possível ir à linha. Analise de novo." end
                 end)
             end

@@ -36,6 +36,9 @@ Scan and docs accept .lua, .luau, .rbxlx and .rbxmx. Export binary places or mod
 ## How to read the results
 
 - **R01** flags a possible assignment in a simple condition. Verify whether equality was intended.
+- **R02** checks expressions like `not a == b`. Use parentheses to make the intended grouping clear.
+- **R03** flags a standalone empty `while true do end` on one line.
+- **P03** suggests reviewing unqualified spawn and delay calls. Check timing before migrating.
 - **D01** checks whether a local name appears only once. It ignores names starting with an underscore. Check scope and interpolated strings before removing anything.
 - **P01** flags unqualified wait calls. Check timing assumptions before changing them.
 - **P02** flags descendant traversal. Check call frequency and tree size before optimizing.
@@ -50,13 +53,13 @@ Copy [the plugin](plugin/RoDevKit.luau) into the local Studio plugins folder as 
 - Demo shows three synthetic results. Expect two warnings under Avisos and one suggestion under Dicas.
 - Click a real result to navigate to the source line. Rescan after edits.
 
-The panel checks simple if/elseif assignments, legacy wait calls and descendant traversals. Its text rules can miss multiline expressions. D01, diffs and docs remain CLI features.
+The panel supports R01–R03 and P01–P03. Its text rules can miss multiline expressions. D01, diffs and docs remain CLI features.
 
 ## Roadmap
 
 - [x] Offline CLI, XML comparison and Markdown index
 - [x] Studio panel with filters and demo data
-- [ ] Verify docking and navigation in an installed Studio session
+- [x] Verify docking and editor navigation with a temporary script in Studio
 - [ ] Add scope-aware Luau analysis and move detection
 
 Independent community project. No affiliation with Roblox.

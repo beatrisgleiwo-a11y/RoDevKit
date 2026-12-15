@@ -34,3 +34,21 @@ if x == y then end""")))
     def test_missing(self):
         with self.assertRaises(ValueError):
             load(EX / "missing.luau")
+
+    def test_new_rules(self):
+        for source, expected in [
+            ("if not player.Ready == true then", "R02"),
+            ("if not done ~= false then", "R02"),
+            ("while true do end -- empty", "R03"),
+            ("delay(1, callback)", "P03"),
+            ("spawn(callback)", "P03"),
+        ]:
+            with self.subTest(source=source):
+                self.assertEqual([r for _, r, _ in scan(source)], [expected])
+
+    def test_no_false_alarms(self):
+        for source in ["if not (x == y) then", "while true do break end",
+                       "task.spawn(f)", "obj:delay(2)", "task.delay(1, f)",
+                       "-- spawn(f)", 'print("while true do end")']:
+            with self.subTest(source=source):
+                self.assertEqual(list(scan(source)), [])

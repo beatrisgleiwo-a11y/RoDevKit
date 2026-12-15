@@ -24,3 +24,11 @@ Copie plugin/RoDevKit.luau como RoDevKit.lua para a pasta de plugins locais do S
 - **Todos**, **Avisos** e **Dicas** filtram os resultados. Clique em um resultado real para abrir a linha no editor. Execute novamente após editar o código.
 
 R01 indica uma possível atribuição em uma condição. P01 sugere revisar wait(). P02 sinaliza a busca de descendentes. As regras são aproximadas e não medem desempenho. D01, comparação e documentação continuam disponíveis no terminal.
+
+## Novas verificações no painel e no terminal
+
+- **R02** indica uma comparação como `not a == b`. Para negar o resultado inteiro, escreva `not (a == b)`.
+- **R03** detecta `while true do end` sozinho em uma linha. Remova o loop vazio para evitar travamentos.
+- **P03** sinaliza chamadas de `spawn` ou `delay`. Confira os tempos de execução antes de migrar para a biblioteca task.
+
+Os avisos não alteram o código. A demonstração mantém os três exemplos originais.
