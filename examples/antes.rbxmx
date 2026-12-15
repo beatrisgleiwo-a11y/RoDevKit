@@ -1,0 +1,1 @@
+<roblox version='4'><Item class='ModuleScript'><Properties><string name='Name'>Config</string><ProtectedString name='Source'>return { speed = 8 }</ProtectedString></Properties></Item></roblox>
