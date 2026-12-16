@@ -1,4 +1,14 @@
+![RoDevKit — Revisão local de código para Roblox](banner.svg)
+
+[English](README.md) · [Plugin](plugin/RoDevKit.luau) · [Exemplos](examples) · [Licença MIT](LICENSE)
+
 # RoDevKit em português
+
+**Revise seus scripts sem enviar o jogo para um servidor.** No Studio, escolha um aviso para abrir a linha correspondente. No terminal, compare duas versões do jogo ou gere um índice das funções.
+
+## Primeiros passos
+
+[Baixe o projeto em ZIP](https://github.com/beatrisgleiwo-a11y/RoDevKit/archive/refs/heads/main.zip) e extraia os arquivos.
 
 Revise scripts de Roblox localmente com Python 3.10 ou superior. Abra o terminal na pasta extraída e execute cada comando separadamente.
 

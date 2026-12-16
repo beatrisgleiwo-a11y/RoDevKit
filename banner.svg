@@ -1,4 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 216">
-<rect width="960" height="216" rx="22" fill="#10192b"/>
-<g fill="none" stroke-width="13" stroke-linejoin="round"><path d="M98 64L54 108L98 152M147 64L191 108L147 152" stroke="#54e4be"/><path d="M139 49L106 167" stroke="#fafafa"/></g>
-<g font-family="Segoe UI,Arial,sans-serif"><text x="237" y="112" font-size="74" font-weight="700" fill="white">RoDev<tspan fill="#54e4be">Kit</tspan></text><text x="242" y="158" font-size="24" fill="#bacce3">Local code review for Roblox projects</text><text x="793" y="58" font-size="16" fill="#54e4be">v0.1.0  /  MIT</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img"><title>RoDevKit | Local code review for Roblox</title>
+<defs>
+<linearGradient id="bg" x2="1" y2=".35"><stop stop-color="#091223"/><stop offset="1" stop-color="#142744"/></linearGradient>
+<pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse"><path d="M0 18L36 0L72 18L36 36Z" fill="none" stroke="#6D90CD" stroke-opacity=".19"/></pattern>
+<clipPath id="edge"><rect width="1200" height="320" rx="24"/></clipPath>
+</defs>
+<g clip-path="url(#edge)"><rect width="1200" height="320" fill="url(#bg)"/><path d="M590 0H1200V320H645L785 165Z" fill="url(#grid)"/>
+<g transform="translate(57 78) scale(.94)"><path fill="#60F2C4" fill-rule="evenodd" d="M12 12H69L96 39 69 66H55L84 96H57L27 65V96H7V47H61L69 39 61 31H12Z"/><path d="M79 72L91 60 103 72 91 84Z" fill="#90A6FF"/></g>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="182" y="161" fill="#F5FAFF" font-size="92" font-weight="bold" letter-spacing="-4">RoDev<tspan fill="#60F2C4">Kit</tspan></text>
+<text x="66" y="231" fill="#C6D6EC" font-size="33">Local code review for Roblox</text></g>
+<g transform="translate(0 92)"><path d="M790 113v11l157 77q13 6 26 0l157-77v-11" fill="#182857" stroke="#718DEA" stroke-width="2"/><path d="M796 105L947 31Q960 25 973 31L1124 105Q1138 112 1124 119L973 193Q960 199 947 193L796 119Q782 112 796 105Z" fill="#182857" stroke="#718DEA" stroke-width="2"/></g><g transform="translate(0 46)"><path d="M790 113v11l157 77q13 6 26 0l157-77v-11" fill="#114247" stroke="#42BFA9" stroke-width="2"/><path d="M796 105L947 31Q960 25 973 31L1124 105Q1138 112 1124 119L973 193Q960 199 947 193L796 119Q782 112 796 105Z" fill="#114247" stroke="#42BFA9" stroke-width="2"/></g><g transform="translate(0 0)"><path d="M790 113v11l157 77q13 6 26 0l157-77v-11" fill="#16384A" stroke="#70F7D1" stroke-width="2"/><path d="M796 105L947 31Q960 25 973 31L1124 105Q1138 112 1124 119L973 193Q960 199 947 193L796 119Q782 112 796 105Z" fill="#16384A" stroke="#70F7D1" stroke-width="2"/></g>
+<g fill="none" stroke="#76FFDA" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"><path d="M934 86L880 111L924 133M993 87L1039 110L984 137M980 79L939 145"/></g>
+<path fill="#9BB1FF" d="M753 66h8v8h-8zM1146 235h8v8h-8z"/><path fill="#60F2C4" d="M740 238h12v12h-12zM1114 39h10v10h-10z"/></g>
+</svg>

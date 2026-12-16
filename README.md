@@ -1,12 +1,36 @@
 ![RoDevKit — Local code review for Roblox projects](banner.svg)
 
-[Português](LEIAME.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+[Português](LEIAME.md) · [Studio plugin](#studio-panel-experimental) · [Command line](#try-it-in-a-minute) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-Review Luau files and Roblox XML exports locally. Compare embedded scripts without reading unrelated XML changes, find code worth checking, and generate a Markdown function index. No account, external packages or network access required.
+**Review Luau scripts without uploading your game.** Find suspicious lines in Roblox Studio or compare two XML exports from the terminal. RoDevKit runs locally and leaves your source files untouched.
+
+| In Roblox Studio | In the terminal |
+| --- | --- |
+| Scan a project or selection, filter findings and jump to a line. | Scan a folder, compare scripts or generate a Markdown function index. |
+| [Get the experimental plugin](plugin/RoDevKit.luau) | [Explore the examples](examples) · Python 3.10+ |
+
+## What changed in this model?
+
+Compare the [original model](examples/antes.rbxmx) with the [updated model](examples/depois.rbxmx). PlaceDiff shows the script edit without the surrounding XML.
+
+~~~diff
+- return { speed = 8 }
++ return { speed = 16 }
+~~~
+
+## Studio panel (experimental)
+
+Copy [the plugin](plugin/RoDevKit.luau) into the local Studio plugins folder as RoDevKit.lua and restart Studio. Open Plugins → RoDevKit. The panel uses Portuguese labels.
+
+- Projeto scans accessible project scripts. Seleção scans selected objects and descendants.
+- Demo shows three synthetic results. Expect two warnings under Avisos and one suggestion under Dicas.
+- Click a real result to navigate to the source line. Rescan after edits.
+
+The panel supports R01–R03 and P01–P03. Its text rules can miss multiline expressions. D01, diffs and docs remain CLI features.
 
 ## Try it in a minute
 
-From the repository root with Python 3.10+ run
+[Download the source ZIP](https://github.com/beatrisgleiwo-a11y/RoDevKit/archive/refs/heads/main.zip), extract it and run these commands separately from the repository root with Python 3.10+. No additional packages are required.
 
 ~~~sh
 python rodevkit.py scan examples
@@ -45,21 +69,13 @@ Scan and docs accept .lua, .luau, .rbxlx and .rbxmx. Export binary places or mod
 
 These are text heuristics. They can miss multiline constructs or confuse scopes and strings. They do not measure runtime or establish that code is safe to delete. PlaceDiff matches scripts by hierarchy, class and sibling order among identical names. Moves can appear as deletion plus addition. Duplicate names can make comparisons ambiguous.
 
-## Studio panel (experimental)
-
-Copy [the plugin](plugin/RoDevKit.luau) into the local Studio plugins folder as RoDevKit.lua and restart Studio. Open Plugins → RoDevKit. The panel uses Portuguese labels.
-
-- Projeto scans accessible project scripts. Seleção scans selected objects and descendants.
-- Demo shows three synthetic results. Expect two warnings under Avisos and one suggestion under Dicas.
-- Click a real result to navigate to the source line. Rescan after edits.
-
-The panel supports R01–R03 and P01–P03. Its text rules can miss multiline expressions. D01, diffs and docs remain CLI features.
-
 ## Roadmap
 
 - [x] Offline CLI, XML comparison and Markdown index
 - [x] Studio panel with filters and demo data
 - [x] Verify docking and editor navigation with a temporary script in Studio
 - [ ] Add scope-aware Luau analysis and move detection
+
+[Logo](logo.svg) · [Banner](banner.svg)
 
 Independent community project. No affiliation with Roblox.
