@@ -1,5 +1,7 @@
 ![RoDevKit — Local code review for Roblox projects](banner.svg)
 
+[![Install in Roblox Studio](install.svg)](https://create.roblox.com/store/asset/134047462712097/RoDevKit-Luau-Script-Analyzer) · [Studio guide](#studio-panel-experimental) · [![Tests](https://github.com/beatrisgleiwo-a11y/RoDevKit/actions/workflows/tests.yml/badge.svg)](https://github.com/beatrisgleiwo-a11y/RoDevKit/actions/workflows/tests.yml)
+
 [Português](LEIAME.md) · [Studio plugin](#studio-panel-experimental) · [Command line](#try-it-in-a-minute) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 **Review Luau scripts without uploading your game.** Find suspicious lines in Roblox Studio or compare two XML exports from the terminal. RoDevKit runs locally and leaves your source files untouched.
@@ -7,7 +9,7 @@
 | In Roblox Studio | In the terminal |
 | --- | --- |
 | Scan a project or selection, filter findings and jump to a line. | Scan a folder, compare scripts or generate a Markdown function index. |
-| [Get the experimental plugin](plugin/RoDevKit.luau) | [Explore the examples](examples) · Python 3.10+ |
+| [Install free from the Creator Store](https://create.roblox.com/store/asset/134047462712097/RoDevKit-Luau-Script-Analyzer) | [Explore the examples](examples) · Python 3.10+ |
 
 ## What changed in this model?
 
@@ -20,7 +22,9 @@ Compare the [original model](examples/antes.rbxmx) with the [updated model](exam
 
 ## Studio panel (experimental)
 
-Copy [the plugin](plugin/RoDevKit.luau) into the local Studio plugins folder as RoDevKit.lua and restart Studio. Open Plugins → RoDevKit. The panel uses Portuguese labels.
+[Get RoDevKit from the Creator Store](https://create.roblox.com/store/asset/134047462712097/RoDevKit-Luau-Script-Analyzer) and open **Plugins → RoDevKit**. Choose **Demo** to try it before scanning a project. Use just one installation.
+
+**Manual installation.** Copy [the plugin](plugin/RoDevKit.luau) into the local Studio plugins folder as RoDevKit.lua and restart Studio. Open Plugins → RoDevKit. The panel uses Portuguese labels.
 
 - Projeto scans accessible project scripts. Seleção scans selected objects and descendants.
 - Demo shows three synthetic results. Expect two warnings under Avisos and one suggestion under Dicas.
@@ -77,5 +81,7 @@ These are text heuristics. They can miss multiline constructs or confuse scopes 
 - [ ] Add scope-aware Luau analysis and move detection
 
 [Logo](logo.svg) · [Banner](banner.svg)
+
+[![Install in Roblox Studio](install.svg)](https://create.roblox.com/store/asset/134047462712097/RoDevKit-Luau-Script-Analyzer) · [Studio guide](#studio-panel-experimental) · [![Tests](https://github.com/beatrisgleiwo-a11y/RoDevKit/actions/workflows/tests.yml/badge.svg)](https://github.com/beatrisgleiwo-a11y/RoDevKit/actions/workflows/tests.yml)
 
 Independent community project. No affiliation with Roblox.

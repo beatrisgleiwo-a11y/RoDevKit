@@ -1,5 +1,7 @@
 ![RoDevKit — Revisão local de código para Roblox](banner.svg)
 
+[![Instalar no Roblox Studio](install.svg)](https://create.roblox.com/store/asset/134047462712097/RoDevKit-Luau-Script-Analyzer) · [Guia de instalação](#painel-do-studio-experimental) · [![Tests](https://github.com/beatrisgleiwo-a11y/RoDevKit/actions/workflows/tests.yml/badge.svg)](https://github.com/beatrisgleiwo-a11y/RoDevKit/actions/workflows/tests.yml)
+
 [English](README.md) · [Plugin](plugin/RoDevKit.luau) · [Exemplos](examples) · [Licença MIT](LICENSE)
 
 # RoDevKit em português
@@ -26,7 +28,9 @@ O código de saída 1 indica avisos ou diferenças. O código 2 indica erro de e
 
 ## Painel do Studio (experimental)
 
-Copie plugin/RoDevKit.luau como RoDevKit.lua para a pasta de plugins locais do Studio. Reinicie o Studio e abra Plugins → RoDevKit. Evite manter duas versões instaladas.
+[Instale o RoDevKit gratuitamente pela Loja do Criador](https://create.roblox.com/store/asset/134047462712097/RoDevKit-Luau-Script-Analyzer). Abra **Plugins → RoDevKit** e escolha **Demo** para ver três exemplos.
+
+**Instalação manual.** Copie plugin/RoDevKit.luau como RoDevKit.lua para a pasta de plugins locais do Studio. Reinicie o Studio e abra Plugins → RoDevKit. Evite manter duas versões instaladas.
 
 - **Projeto** revisa os scripts acessíveis no projeto aberto.
 - **Seleção** revisa os scripts selecionados e seus descendentes.
